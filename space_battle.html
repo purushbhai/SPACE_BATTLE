@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+    span.s2 {font: 12.0px 'Hiragino Sans'}
+    span.s3 {font: 12.0px 'Zapf Dingbats'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;space_battle&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:Arial;</p>
+<p class="p1">}</p>
+<p class="p1">canvas {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:block;</p>
+<p class="p1">}</p>
+<p class="p1">#cover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(to bottom,#000010,#000);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p1">button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:15px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#00ffff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1">}</p>
+<p class="p1">#mobileControls{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bottom:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:0 20px;</p>
+<p class="p1">}</p>
+<p class="p1">.controlBtn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:70px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:30px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="cover"&gt;</p>
+<p class="p1">&lt;h1 style="font-size:50px;"&gt;<span class="s1">🚀</span> SPACE_BATTLE&lt;/h1&gt;</p>
+<p class="p1">&lt;button onclick="startGame()"&gt;Start Game&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;canvas id="game"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="mobileControls" style="display:none;"&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div class="controlBtn" ontouchstart="keys['ArrowLeft']=true" ontouchend="keys['ArrowLeft']=false"&gt;<span class="s2">⬅</span>&lt;/div&gt;</p>
+<p class="p1">&lt;div class="controlBtn" ontouchstart="keys['ArrowRight']=true" ontouchend="keys['ArrowRight']=false"&gt;<span class="s3">➡</span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;</p>
+<p class="p1">&lt;div class="controlBtn" ontouchstart="shoot()" &gt;<span class="s1">🔥</span>&lt;/div&gt;</p>
+<p class="p1">&lt;div class="controlBtn" ontouchstart="special()" &gt;<span class="s1">💥</span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let canvas=document.getElementById("game");</p>
+<p class="p1">let ctx=canvas.getContext("2d");</p>
+<p class="p1">canvas.width=window.innerWidth;</p>
+<p class="p1">canvas.height=window.innerHeight;</p>
+<p class="p2"><br></p>
+<p class="p1">let player={x:canvas.width/2,y:canvas.height-100,size:30};</p>
+<p class="p1">let bullets=[];</p>
+<p class="p1">let enemies=[];</p>
+<p class="p1">let keys={};</p>
+<p class="p1">let specialReady=true;</p>
+<p class="p2"><br></p>
+<p class="p1">let bgMusic=new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3");</p>
+<p class="p1">bgMusic.loop=true;</p>
+<p class="p2"><br></p>
+<p class="p1">let shootSound=new Audio("https://cdn.pixabay.com/audio/2022/03/10/audio_7c7a2b6f32.mp3");</p>
+<p class="p2"><br></p>
+<p class="p1">function startGame(){</p>
+<p class="p1">document.getElementById("cover").style.display="none";</p>
+<p class="p1">document.getElementById("mobileControls").style.display="flex";</p>
+<p class="p1">bgMusic.play();</p>
+<p class="p1">spawnEnemy();</p>
+<p class="p1">gameLoop();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.addEventListener("keydown",e=&gt;keys[e.key]=true);</p>
+<p class="p1">document.addEventListener("keyup",e=&gt;keys[e.key]=false);</p>
+<p class="p2"><br></p>
+<p class="p1">function shoot(){</p>
+<p class="p1">bullets.push({x:player.x,y:player.y});</p>
+<p class="p1">shootSound.currentTime=0;</p>
+<p class="p1">shootSound.play();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function special(){</p>
+<p class="p1">if(!specialReady) return;</p>
+<p class="p1">for(let i=0;i&lt;10;i++){</p>
+<p class="p1">bullets.push({x:player.x-50+i*10,y:player.y});</p>
+<p class="p1">}</p>
+<p class="p1">specialReady=false;</p>
+<p class="p1">setTimeout(()=&gt;specialReady=true,5000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function spawnEnemy(){</p>
+<p class="p1">setInterval(()=&gt;{</p>
+<p class="p1">enemies.push({x:Math.random()*canvas.width,y:-20,size:30});</p>
+<p class="p1">},1000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawBackground(){</p>
+<p class="p1">ctx.fillStyle="black";</p>
+<p class="p1">ctx.fillRect(0,0,canvas.width,canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1">for(let i=0;i&lt;100;i++){</p>
+<p class="p1">ctx.fillStyle="white";</p>
+<p class="p1">ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,2,2);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">ctx.strokeStyle="purple";</p>
+<p class="p1">ctx.beginPath();</p>
+<p class="p1">ctx.arc(canvas.width/2,canvas.height/2,200,0,Math.PI*2);</p>
+<p class="p1">ctx.stroke();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function gameLoop(){</p>
+<p class="p1">requestAnimationFrame(gameLoop);</p>
+<p class="p1">drawBackground();</p>
+<p class="p2"><br></p>
+<p class="p1">if(keys["ArrowLeft"]) player.x-=5;</p>
+<p class="p1">if(keys["ArrowRight"]) player.x+=5;</p>
+<p class="p1">if(keys[" "]) shoot();</p>
+<p class="p1">if(keys["Shift"]) special();</p>
+<p class="p2"><br></p>
+<p class="p1">ctx.fillStyle="cyan";</p>
+<p class="p1">ctx.beginPath();</p>
+<p class="p1">ctx.moveTo(player.x,player.y);</p>
+<p class="p1">ctx.lineTo(player.x-20,player.y+40);</p>
+<p class="p1">ctx.lineTo(player.x+20,player.y+40);</p>
+<p class="p1">ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1">bullets.forEach((b,i)=&gt;{</p>
+<p class="p1">b.y-=10;</p>
+<p class="p1">ctx.fillStyle="red";</p>
+<p class="p1">ctx.fillRect(b.x,b.y,5,10);</p>
+<p class="p1">if(b.y&lt;0) bullets.splice(i,1);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">enemies.forEach((e,ei)=&gt;{</p>
+<p class="p1">e.y+=3;</p>
+<p class="p1">ctx.fillStyle="lime";</p>
+<p class="p1">ctx.beginPath();</p>
+<p class="p1">ctx.arc(e.x,e.y,e.size,0,Math.PI*2);</p>
+<p class="p1">ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1">bullets.forEach((b,bi)=&gt;{</p>
+<p class="p1">if(Math.abs(b.x-e.x)&lt;30 &amp;&amp; Math.abs(b.y-e.y)&lt;30){</p>
+<p class="p1">enemies.splice(ei,1);</p>
+<p class="p1">bullets.splice(bi,1);</p>
+<p class="p1">}</p>
+<p class="p1">});</p>
+<p class="p1">});</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
